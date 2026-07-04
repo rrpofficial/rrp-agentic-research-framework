@@ -1,0 +1,26 @@
+# research-agent static supplement blocklist
+#
+# This ships with the framework and is maintained alongside it (distinct
+# from data/blocklist/custom-blocklist.txt, which is the user's own
+# live-editable list). It exists to cover structural cases the automated
+# StevenBlack hosts feed (malware/adware/phishing-focused) doesn't reliably
+# cover -- known piracy/warez aggregators and similar.
+#
+# Deliberately kept short and reviewed rather than an exhaustive scrape:
+# piracy-site domains rotate constantly, so the durable defenses are (1) the
+# maintained base feed for malware/phishing, (2) this file for a small set of
+# long-standing, well-documented piracy aggregators, and (3) the user's own
+# custom-blocklist.txt for anything new they personally spot -- that one
+# takes effect immediately with zero reinstall, which is the primary tool
+# for keeping this current in practice.
+#
+# One domain per line (blocks the domain and all its subdomains).
+
+thepiratebay.org
+1337x.to
+yts.mx
+rarbg.to
+zlibrary-global.se
+libgen.is
+libgen.rs
+sci-hub.se

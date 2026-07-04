@@ -1,0 +1,32 @@
+[project]
+name = "research-agent"
+version = "0.1.0"
+description = "Sandboxed multi-modal research toolkit: web + offline document conversion, safety blocklisting, and a deterministic non-LLM verbatim true-copy pipeline."
+requires-python = ">=3.12"
+dependencies = [
+  "requests>=2.32,<3",
+  "trafilatura>=1.12,<2",
+  "beautifulsoup4>=4.12,<5",
+  "lxml>=5.3,<6",
+  "markdownify>=0.13,<1",
+  "pymupdf4llm>=0.0.17",
+  "ebooklib>=0.18,<1",
+  "python-frontmatter>=1.1,<2",
+  "tldextract>=5.1,<6",
+  "pypandoc-binary>=1.13,<2",
+  "mcp[cli]>=1.2,<2",
+]
+
+[project.scripts]
+research-agent = "research_agent.cli:main"
+research-agent-mcp = "research_agent.mcp_server:main"
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research_agent"]

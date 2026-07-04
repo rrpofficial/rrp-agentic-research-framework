@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "research-agent": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--project", ".", "research-agent-mcp"],
+      "description": "Local-dev MCP registration: runs the research-agent MCP server directly from this repo checkout (no install.sh needed) for testing inside this repo."
+    }
+  }
+}

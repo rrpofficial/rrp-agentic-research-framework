@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.uv-cache/
+data/blocklist/base-feed.txt
+data/blocklist/base-feed.meta.json
+data/blocklist/custom-blocklist.txt
+logs/
+MANIFEST.txt
+*.db
+.DS_Store

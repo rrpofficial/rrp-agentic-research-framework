@@ -1,0 +1,7 @@
+**/__pycache__
+**/*.pyc
+.venv
+.git
+data/blocklist/custom-blocklist.txt
+data/blocklist/base-feed.txt
+logs
