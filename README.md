@@ -102,6 +102,56 @@ you've already generated in whatever output directory you pointed it at.
 
 ## Architecture
 
+```
+rrp-agentic-research-framework/
+├── agents/                     # Claude Code subagents (LLM-reasoning layer)
+│   ├── web-researcher.md
+│   ├── offline-researcher.md
+│   └── true-copy-extractor.md
+├── commands/
+│   └── research.md             # /research orchestrator: resolves output
+│                                # location, dispatches subagents in parallel
+├── bin/                        # host-side wrapper scripts -> run inside Docker
+│   ├── ra-fetch-web.sh
+│   ├── ra-convert-pdf.sh / -epub.sh / -html.sh
+│   ├── ra-true-copy.sh
+│   ├── ra-index-corpus.sh / ra-search-corpus.sh
+│   ├── ra-blocklist-check.sh
+│   ├── ra-resolve-output-path.sh
+│   ├── ra-refresh-blocklist.sh
+│   ├── ra-build-image.sh
+│   └── _lib.sh                 # shared shell helpers
+├── docker/
+│   └── Dockerfile              # locked-down sandbox image (non-root,
+│                                # read-only rootfs, dropped capabilities)
+├── src/research_agent/         # deterministic Python toolkit (import name
+│   │                           # kept underscored; console scripts are
+│   │                           # rrp-agentic-research-framework[-mcp])
+│   ├── blocklist/              # blocklist checker (base feed + custom + heuristics)
+│   ├── convert/                # PDF/EPUB/HTML -> Markdown, true-copy
+│   ├── fetch/                  # web fetcher + paywall detection
+│   ├── fidelity/               # true-copy word-for-word diff check
+│   ├── frontmatter/            # Obsidian frontmatter schema + writer
+│   ├── indexing/                # local corpus search index
+│   ├── pathresolve/            # output path resolution
+│   ├── audit/                  # audit logger
+│   ├── cli.py                  # CLI entrypoint
+│   ├── config.py
+│   └── mcp_server.py           # MCP server exposing the toolkit
+├── data/blocklist/
+│   ├── static-supplement.txt   # framework-maintained piracy list
+│   └── custom-blocklist.txt    # yours; created empty on install, never
+│                                # overwritten by re-installs
+├── .claude-plugin/
+│   └── plugin.json             # plugin manifest
+├── .mcp.json                   # local-dev MCP server registration
+├── pyproject.toml              # package + console-script definitions
+├── .python-version             # pinned to 3.12 (see note below)
+├── install.sh
+├── uninstall.sh
+└── README.md
+```
+
 - `agents/web-researcher.md`, `agents/offline-researcher.md`,
   `agents/true-copy-extractor.md` -- Claude Code subagents (the LLM-reasoning
   layer: search, synthesize, cite -- never used for the true-copy conversion
