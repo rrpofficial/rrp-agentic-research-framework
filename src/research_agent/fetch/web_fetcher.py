@@ -17,7 +17,7 @@ import trafilatura
 
 from research_agent.blocklist.checker import Verdict, check
 
-_USER_AGENT = "research-agent/0.1 (+https://github.com/rrp-nexus/claude-research-agent)"
+_USER_AGENT = "rrp-agentic-research-framework/0.1 (+https://github.com/rrp-nexus/rrp-agentic-research-framework)"
 _TIMEOUT = 20
 
 

@@ -1,4 +1,4 @@
-"""Central path/config resolution for the research-agent toolkit.
+"""Central path/config resolution for the rrp-agentic-research-framework toolkit.
 
 All paths are resolved relative to RA_HOME so the exact same code runs
 identically whether invoked inside the sandboxed container (where RA_HOME is

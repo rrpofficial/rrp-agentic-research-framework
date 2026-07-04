@@ -1,4 +1,4 @@
-# research-agent static supplement blocklist
+# rrp-agentic-research-framework static supplement blocklist
 #
 # This ships with the framework and is maintained alongside it (distinct
 # from data/blocklist/custom-blocklist.txt, which is the user's own

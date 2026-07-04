@@ -12,11 +12,19 @@ set -euo pipefail
 PURGE_ALL=false
 [[ "${1:-}" == "--purge-all" ]] && PURGE_ALL=true
 
-RA_HOME_DEFAULT="$HOME/.local/share/research-agent"
+RA_HOME_DEFAULT="$HOME/.local/share/rrp-agentic-research-framework"
 MANIFEST="$RA_HOME_DEFAULT/MANIFEST.txt"
 
-die() { echo "error: $*" >&2; exit 1; }
-info() { echo "==> $*" >&2; }
+if [[ -t 2 ]]; then
+  COLOR_RED=$'\033[0;31m'; COLOR_GREEN=$'\033[0;32m'; COLOR_RESET=$'\033[0m'
+else
+  COLOR_RED=''; COLOR_GREEN=''; COLOR_RESET=''
+fi
+
+die() { echo "${COLOR_RED}error: $*${COLOR_RESET}" >&2; exit 1; }
+warn() { echo "${COLOR_RED}warning: $*${COLOR_RESET}" >&2; }
+info() { echo "${COLOR_GREEN}==> $*${COLOR_RESET}" >&2; }
+ok() { echo "${COLOR_GREEN}$*${COLOR_RESET}"; }
 
 [[ -f "$MANIFEST" ]] || die "no MANIFEST.txt found at $MANIFEST -- nothing known to uninstall (or install.sh never completed). Refusing to guess."
 
@@ -36,11 +44,11 @@ done < "$MANIFEST"
 RA_HOME="${fields[RA_HOME]:-$RA_HOME_DEFAULT}"
 SKILLS_DIR="${fields[SKILLS_DIR]:-}"
 SETTINGS_FILE="${fields[SETTINGS_FILE]:-}"
-IMAGE="${fields[IMAGE]:-research-agent:latest}"
+IMAGE="${fields[IMAGE]:-rrp-agentic-research-framework:latest}"
 
 # Invariant: never operate outside a path we're certain we own.
 case "$RA_HOME" in
-  "$HOME"/.local/share/research-agent) : ;;
+  "$HOME"/.local/share/rrp-agentic-research-framework) : ;;
   *) die "RA_HOME in manifest ('$RA_HOME') does not resolve under \$HOME/.local/share -- refusing to touch it." ;;
 esac
 
@@ -85,7 +93,7 @@ fi
 # ------------------------------------------------------------- Remove docker image
 if docker image inspect "$IMAGE" >/dev/null 2>&1; then
   info "Removing docker image $IMAGE"
-  docker rmi "$IMAGE" >/dev/null 2>&1 || echo "warning: could not remove image $IMAGE (containers still using it?)" >&2
+  docker rmi "$IMAGE" >/dev/null 2>&1 || warn "could not remove image $IMAGE (containers still using it?)"
 fi
 
 # ------------------------------------------------------------- Remove RA_HOME
@@ -115,6 +123,6 @@ if [[ -d "$RA_HOME" ]]; then
 fi
 
 echo
-echo "Uninstalled. Nothing under any research output directory (vault or"
-echo "otherwise) was touched -- only the plugin, its runtime, and the"
-echo "permission entries install.sh added."
+ok "Uninstalled. Nothing under any research output directory (vault or"
+ok "otherwise) was touched -- only the plugin, its runtime, and the"
+ok "permission entries install.sh added."

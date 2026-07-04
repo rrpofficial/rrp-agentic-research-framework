@@ -1,5 +1,5 @@
 [project]
-name = "research-agent"
+name = "rrp-agentic-research-framework"
 version = "0.1.0"
 description = "Sandboxed multi-modal research toolkit: web + offline document conversion, safety blocklisting, and a deterministic non-LLM verbatim true-copy pipeline."
 requires-python = ">=3.12"
@@ -18,8 +18,8 @@ dependencies = [
 ]
 
 [project.scripts]
-research-agent = "research_agent.cli:main"
-research-agent-mcp = "research_agent.mcp_server:main"
+rrp-agentic-research-framework = "research_agent.cli:main"
+rrp-agentic-research-framework-mcp = "research_agent.mcp_server:main"
 
 [tool.uv]
 package = true

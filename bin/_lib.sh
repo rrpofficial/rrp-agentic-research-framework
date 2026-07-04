@@ -4,15 +4,25 @@ set -euo pipefail
 
 # RA_HOME is the directory containing this bin/ folder -- works whether
 # invoked from a plain repo checkout (dev/testing via .mcp.json) or from the
-# copy install.sh places at ~/.local/share/research-agent.
+# copy install.sh places at ~/.local/share/rrp-agentic-research-framework.
 RA_HOME="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export RA_HOME
 
-IMAGE_NAME="research-agent:latest"
+IMAGE_NAME="rrp-agentic-research-framework:latest"
+
+if [[ -t 2 ]]; then
+  COLOR_RED=$'\033[0;31m'; COLOR_GREEN=$'\033[0;32m'; COLOR_RESET=$'\033[0m'
+else
+  COLOR_RED=''; COLOR_GREEN=''; COLOR_RESET=''
+fi
 
 die() {
-  echo "error: $*" >&2
+  echo "${COLOR_RED}error: $*${COLOR_RESET}" >&2
   exit 1
+}
+
+info() {
+  echo "${COLOR_GREEN}$*${COLOR_RESET}" >&2
 }
 
 require_docker() {

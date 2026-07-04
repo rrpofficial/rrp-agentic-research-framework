@@ -16,11 +16,11 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("research-agent")
+mcp = FastMCP("rrp-agentic-research-framework")
 
 
 def _ra_home() -> Path:
-    return Path(os.environ.get("RA_HOME", "~/.local/share/research-agent")).expanduser()
+    return Path(os.environ.get("RA_HOME", "~/.local/share/rrp-agentic-research-framework")).expanduser()
 
 
 def _run_wrapper(script: str, *args: str) -> dict:

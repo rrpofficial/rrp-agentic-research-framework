@@ -1,33 +1,41 @@
 #!/usr/bin/env bash
-# Installs the research-agent Claude Code plugin + its sandboxed support
+# Installs the rrp-agentic-research-framework Claude Code plugin + its sandboxed support
 # runtime. Idempotent: safe to re-run (e.g. after `git pull`).
 #
 # What it does:
 #   1. Preflight-checks docker/uv (never auto-installs them).
 #   2. Copies the support runtime (docker/, src/, bin/, pyproject.toml,
-#      uv.lock, data/blocklist/) to ~/.local/share/research-agent.
+#      uv.lock, data/blocklist/) to ~/.local/share/rrp-agentic-research-framework.
 #   3. `uv lock` + docker build the sandbox image.
 #   4. Creates data/blocklist/custom-blocklist.txt from a template, only if
 #      it doesn't already exist (never overwrites user edits on reinstall).
 #   5. Refreshes the maintained base blocklist feed (warns, doesn't fail
 #      install, if offline).
 #   6. Copies .claude-plugin/, agents/, commands/ to
-#      ~/.claude/skills/research-agent/ (auto-loads as research-agent@skills-dir).
+#      ~/.claude/skills/rrp-agentic-research-framework/ (auto-loads as rrp-agentic-research-framework@skills-dir).
 #   7. Additively patches ~/.claude/settings.json's permissions.allow (backs
 #      up the original first; never touches any other existing key).
-#   8. Writes ~/.local/share/research-agent/MANIFEST.txt so uninstall.sh can
+#   8. Writes ~/.local/share/rrp-agentic-research-framework/MANIFEST.txt so uninstall.sh can
 #      reverse every one of the above precisely.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RA_HOME="$HOME/.local/share/research-agent"
-SKILLS_DIR="$HOME/.claude/skills/research-agent"
+RA_HOME="$HOME/.local/share/rrp-agentic-research-framework"
+SKILLS_DIR="$HOME/.claude/skills/rrp-agentic-research-framework"
 SETTINGS_FILE="$HOME/.claude/settings.json"
 MANIFEST="$RA_HOME/MANIFEST.txt"
 TIMESTAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 
-die() { echo "error: $*" >&2; exit 1; }
-info() { echo "==> $*" >&2; }
+if [[ -t 2 ]]; then
+  COLOR_RED=$'\033[0;31m'; COLOR_GREEN=$'\033[0;32m'; COLOR_RESET=$'\033[0m'
+else
+  COLOR_RED=''; COLOR_GREEN=''; COLOR_RESET=''
+fi
+
+die() { echo "${COLOR_RED}error: $*${COLOR_RESET}" >&2; exit 1; }
+warn() { echo "${COLOR_RED}warning: $*${COLOR_RESET}" >&2; }
+info() { echo "${COLOR_GREEN}==> $*${COLOR_RESET}" >&2; }
+ok() { echo "${COLOR_GREEN}$*${COLOR_RESET}"; }
 
 # ---------------------------------------------------------------- Preflight
 command -v docker >/dev/null 2>&1 || die "docker is required. Install it, then re-run this script."
@@ -65,7 +73,7 @@ chmod +x "$RA_HOME"/bin/*.sh
 if [[ ! -f "$RA_HOME/data/blocklist/custom-blocklist.txt" ]]; then
   info "Creating an empty custom-blocklist.txt (yours to edit any time -- never overwritten by reinstall/update)"
   cat > "$RA_HOME/data/blocklist/custom-blocklist.txt" <<'EOF'
-# research-agent custom blocklist
+# rrp-agentic-research-framework custom blocklist
 #
 # One domain or pattern per line. Add a domain here any time you personally
 # spot something fishy -- it takes effect on the very next request, no
@@ -89,9 +97,9 @@ info "Building sandbox image (this can take a few minutes the first time)"
 # ------------------------------------------------------------- Blocklist refresh
 info "Refreshing base safety blocklist feed"
 if ! "$RA_HOME/bin/ra-refresh-blocklist.sh"; then
-  echo "warning: base blocklist refresh failed (offline?) -- continuing install." >&2
-  echo "         Safety checks will rely on the custom list + structural heuristics" >&2
-  echo "         until you re-run: $RA_HOME/bin/ra-refresh-blocklist.sh" >&2
+  warn "base blocklist refresh failed (offline?) -- continuing install."
+  warn "         Safety checks will rely on the custom list + structural heuristics"
+  warn "         until you re-run: $RA_HOME/bin/ra-refresh-blocklist.sh"
 fi
 
 # --------------------------------------------------------- Plugin activation
@@ -107,7 +115,7 @@ info "Patching $SETTINGS_FILE permissions (additive, backed up first)"
 mkdir -p "$(dirname "$SETTINGS_FILE")"
 [[ -f "$SETTINGS_FILE" ]] && cp "$SETTINGS_FILE" "$SETTINGS_FILE.bak.$TIMESTAMP"
 
-# Plain python3 (no research-agent deps needed for this stdlib-only JSON
+# Plain python3 (no rrp-agentic-research-framework deps needed for this stdlib-only JSON
 # merge, so this intentionally does not go through uv) -- additive only,
 # never touches any other existing key in settings.json.
 ADDED_PERMS_FILE="$(mktemp)"
@@ -126,7 +134,7 @@ settings.setdefault("permissions", {}).setdefault("allow", [])
 new_perms = [
     "WebSearch",
     "WebFetch",
-    "Bash(~/.local/share/research-agent/bin/*)",
+    "Bash(~/.local/share/rrp-agentic-research-framework/bin/*)",
 ]
 newly_added = [p for p in new_perms if p not in settings["permissions"]["allow"]]
 settings["permissions"]["allow"].extend(newly_added)
@@ -150,7 +158,7 @@ rm -f "$PRIOR_PERMS_FILE"
   echo "RA_HOME=$RA_HOME"
   echo "SETTINGS_FILE=$SETTINGS_FILE"
   echo "SETTINGS_BACKUP=$SETTINGS_FILE.bak.$TIMESTAMP"
-  echo "IMAGE=research-agent:latest"
+  echo "IMAGE=rrp-agentic-research-framework:latest"
   # `|| [[ -n "$perm" ]]` guards against a final line with no trailing
   # newline being silently dropped by `read` (it would otherwise return
   # non-zero on that last read and the loop body would never run for it).
@@ -161,8 +169,8 @@ rm -f "$PRIOR_PERMS_FILE"
 rm -f "$ADDED_PERMS_FILE"
 
 echo
-echo "Installed. Restart Claude Code (or start a new session) so the"
-echo "research-agent@skills-dir plugin loads, then try:"
+ok "Installed. Restart Claude Code (or start a new session) so the"
+ok "rrp-agentic-research-framework@skills-dir plugin loads, then try:"
 echo
 echo "    /research \"some topic you care about\""
 echo
@@ -171,4 +179,4 @@ echo "    $RA_HOME/data/blocklist/custom-blocklist.txt"
 echo
 echo "To expose these tools to other MCP-compatible agent frameworks, point"
 echo "their MCP client at:"
-echo "    uv run --project $RA_HOME research-agent-mcp"
+echo "    uv run --project $RA_HOME rrp-agentic-research-framework-mcp"

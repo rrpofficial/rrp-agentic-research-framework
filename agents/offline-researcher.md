@@ -1,7 +1,7 @@
 ---
 name: offline-researcher
 description: Searches a user-specified local corpus (PDF, EPUB, Markdown, text, HTML) using the sandboxed containerized extraction toolkit, and writes a distilled research-note citing the local file and page/section. Never touches the network.
-tools: Bash(~/.local/share/research-agent/bin/ra-index-corpus.sh *), Bash(~/.local/share/research-agent/bin/ra-search-corpus.sh *), Bash(~/.local/share/research-agent/bin/ra-convert-pdf.sh *), Bash(~/.local/share/research-agent/bin/ra-convert-epub.sh *), Bash(~/.local/share/research-agent/bin/ra-convert-html.sh *), Read, Write, Glob, Grep
+tools: Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-index-corpus.sh *), Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-search-corpus.sh *), Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-convert-pdf.sh *), Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-convert-epub.sh *), Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-convert-html.sh *), Read, Write, Glob, Grep
 model: sonnet
 ---
 
@@ -19,20 +19,20 @@ and reading already-plain-text files (`.md`/`.txt`), not for parsing binaries.
 1. Build/refresh the search index for the corpus (incremental -- cheap to
    re-run every time, only changed files are reprocessed):
    ```
-   ~/.local/share/research-agent/bin/ra-index-corpus.sh "<corpus_dir>"
+   ~/.local/share/rrp-agentic-research-framework/bin/ra-index-corpus.sh "<corpus_dir>"
    ```
 2. Search it for terms relevant to `topic`:
    ```
-   ~/.local/share/research-agent/bin/ra-search-corpus.sh "<corpus_dir>" "<query>"
+   ~/.local/share/rrp-agentic-research-framework/bin/ra-search-corpus.sh "<corpus_dir>" "<query>"
    ```
    Try a few query variations (synonyms, narrower/broader terms) if the
    first search comes back thin.
 3. For each promising hit, if you need the full converted text (not just the
    search snippet) to write an accurate note, convert that specific file:
    ```
-   ~/.local/share/research-agent/bin/ra-convert-pdf.sh "<path>"      # for .pdf
-   ~/.local/share/research-agent/bin/ra-convert-epub.sh "<path>"     # for .epub
-   ~/.local/share/research-agent/bin/ra-convert-html.sh "<path>"     # for .html/.htm
+   ~/.local/share/rrp-agentic-research-framework/bin/ra-convert-pdf.sh "<path>"      # for .pdf
+   ~/.local/share/rrp-agentic-research-framework/bin/ra-convert-epub.sh "<path>"     # for .epub
+   ~/.local/share/rrp-agentic-research-framework/bin/ra-convert-html.sh "<path>"     # for .html/.htm
    ```
    For `.md`/`.txt` files, just `Read` them directly.
 4. Synthesize a distilled research note in your own words, citing each

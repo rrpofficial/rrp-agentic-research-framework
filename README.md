@@ -1,4 +1,4 @@
-# claude-research-agent
+# rrp-agentic-research-framework
 
 A Claude Code multi-agent research framework. Give it a topic; it researches
 the public web and (optionally) a local document corpus (PDF/EPUB/Markdown/
@@ -24,21 +24,25 @@ before it happens.
 ## Install
 
 ```bash
-git clone <this-repo-url> claude-research-agent
-cd claude-research-agent
+git clone <this-repo-url> rrp-agentic-research-framework
+cd rrp-agentic-research-framework
 ./install.sh
 ```
 
 This builds the sandbox image, refreshes the safety blocklist, and activates
-the plugin at `~/.claude/skills/research-agent/` (auto-loads as
-`research-agent@skills-dir` on your next Claude Code session). It also
+the plugin at `~/.claude/skills/rrp-agentic-research-framework/` (auto-loads as
+`rrp-agentic-research-framework@skills-dir` on your next Claude Code session). It also
 additively patches `~/.claude/settings.json` so `/research` doesn't nag you
 for permission on every web fetch or Bash call -- only three narrowly-scoped
 entries are added (`WebSearch`, `WebFetch`, and `Bash` restricted to this
 framework's own wrapper scripts), and the original file is backed up first.
 
-Re-running `install.sh` any time (e.g. after `git pull`) is safe -- it never
-overwrites your `data/blocklist/custom-blocklist.txt`.
+This is a **global** install (`~/.claude/...` and `~/.local/share/...`, not
+anything project-local) -- once installed, `/research` is available from any
+project directory on this machine, not just this repo checkout.
+
+Re-running `install.sh` any time (e.g. after `git pull`) is safe -- it's
+idempotent, and it never overwrites your `data/blocklist/custom-blocklist.txt`.
 
 ## Use
 
@@ -59,7 +63,7 @@ Edit this file any time you personally spot something fishy -- it takes
 effect on the very next request, no reinstall or restart needed:
 
 ```
-~/.local/share/research-agent/data/blocklist/custom-blocklist.txt
+~/.local/share/rrp-agentic-research-framework/data/blocklist/custom-blocklist.txt
 ```
 
 One domain per line (blocks it and all subdomains), or `re:<pattern>` for a
@@ -73,11 +77,16 @@ any MCP-compatible framework can call it directly, independent of Claude
 Code's plugin/subagent system:
 
 ```bash
-uv run --project ~/.local/share/research-agent research-agent-mcp
+uv run --project ~/.local/share/rrp-agentic-research-framework rrp-agentic-research-framework-mcp
 ```
 
 Point any MCP client (Claude Desktop, another Claude Code instance,
 LangChain/AutoGen with MCP support, etc.) at that stdio command.
+
+For local development/testing without running `install.sh` at all, this
+repo's own `.mcp.json` registers the same server directly from the checkout
+(`uv run --project . rrp-agentic-research-framework-mcp`) -- useful for
+iterating on the MCP tools themselves.
 
 ## Uninstall
 
@@ -102,12 +111,25 @@ you've already generated in whatever output directory you pointed it at.
   synthesizes their notes.
 - `src/research_agent/` -- the deterministic Python toolkit (blocklist
   checker, web fetcher, PDF/EPUB/HTML converters, fidelity checker,
-  frontmatter writer, corpus search index, CLI, MCP server).
+  frontmatter writer, corpus search index, CLI, MCP server). Deliberately
+  kept as the internal import package name (`research_agent`, underscored)
+  even after the project itself was renamed -- it's never typed by a user,
+  and a distribution name differing from its import path is normal (e.g.
+  `pip install scikit-learn` imports as `sklearn`). Its own console-script
+  names are `rrp-agentic-research-framework` / `rrp-agentic-research-framework-mcp`,
+  set in `pyproject.toml`.
 - `docker/Dockerfile` + `bin/ra-*.sh` -- the sandbox: every wrapper script
-  runs the CLI inside a `--read-only`, `--cap-drop=ALL`,
-  `--security-opt no-new-privileges` container with only the bind mounts it
-  actually needs.
+  (`ra-fetch-web.sh`, `ra-convert-{pdf,epub,html}.sh`, `ra-true-copy.sh`,
+  `ra-{index,search}-corpus.sh`, `ra-blocklist-check.sh`,
+  `ra-resolve-output-path.sh`, `ra-refresh-blocklist.sh`,
+  `ra-build-image.sh`, and the shared `_lib.sh`) runs the CLI inside a
+  `--read-only`, `--cap-drop=ALL`, `--security-opt no-new-privileges`
+  container with only the bind mounts it actually needs.
 - `data/blocklist/static-supplement.txt` -- framework-maintained piracy list;
   `data/blocklist/custom-blocklist.txt` -- yours, created empty on install.
+- `.python-version` (pinned to 3.12) -- keeps `uv` from picking whatever
+  newest Python it finds on the host, which on a bleeding-edge interpreter
+  can lack prebuilt wheels for `lxml` and break the host-side MCP server.
 
-See `.claude-plugin/plugin.json` for the plugin manifest.
+See `.claude-plugin/plugin.json` for the plugin manifest, `.mcp.json` for
+the local-dev MCP registration, and `LICENSE` (MIT) for licensing.

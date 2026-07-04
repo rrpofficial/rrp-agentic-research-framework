@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 TEMPLATE = """\
-# research-agent custom blocklist
+# rrp-agentic-research-framework custom blocklist
 #
 # One domain or pattern per line. Add a domain here any time you personally
 # spot something fishy -- it takes effect on the very next request, no

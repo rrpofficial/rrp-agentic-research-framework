@@ -8,7 +8,7 @@ allowed-tools:
   - Write
   - Glob
   - Grep
-  - Bash(~/.local/share/research-agent/bin/*)
+  - Bash(~/.local/share/rrp-agentic-research-framework/bin/*)
 ---
 
 # /research -- multi-agent research workflow
@@ -39,7 +39,7 @@ On a blank answer, use `$HOME`. Otherwise take whatever path they gave you
 
 Resolve and validate it:
 ```
-~/.local/share/research-agent/bin/ra-resolve-output-path.sh "<answer>"
+~/.local/share/rrp-agentic-research-framework/bin/ra-resolve-output-path.sh "<answer>"
 ```
 - On rejection (prints a reason to stderr, e.g. a protected system path):
   show the reason verbatim and ask again.

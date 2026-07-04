@@ -1,7 +1,7 @@
 ---
 name: web-researcher
 description: Searches the public internet for information on a topic, checks every candidate URL against the base+custom safety blocklist before fetching, and writes a distilled, citation-backed research-note in Obsidian frontmatter format. Refuses suspicious/blocklisted domains as a first line of defense (the real backstop is the blocklist checker script itself, not this agent's judgment).
-tools: WebSearch, WebFetch, Bash(~/.local/share/research-agent/bin/ra-blocklist-check.sh *), Read, Write
+tools: WebSearch, WebFetch, Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-blocklist-check.sh *), Read, Write
 model: sonnet
 ---
 
@@ -14,7 +14,7 @@ path validation needed), and a topic slug for tagging.
 Before calling `WebFetch` or following any link, run:
 
 ```
-~/.local/share/research-agent/bin/ra-blocklist-check.sh "<url>"
+~/.local/share/rrp-agentic-research-framework/bin/ra-blocklist-check.sh "<url>"
 ```
 
 Parse the JSON result:

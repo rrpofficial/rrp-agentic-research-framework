@@ -27,11 +27,11 @@ ENV RA_CORPUS_DIR=""
 ENV RA_LOGS_DIR=/logs
 ENV RA_BLOCKLIST_DIR=/data/blocklist
 
-LABEL org=research-agent
+LABEL org=rrp-agentic-research-framework
 
 # Invoke the already-synced venv's console script directly rather than
 # `uv run` -- uv run would try to write its own cache dir at container
 # startup, which fails under --read-only (there is nothing left for uv to
 # resolve/sync at runtime anyway; uv sync already fully populated .venv
 # during the build).
-ENTRYPOINT ["research-agent"]
+ENTRYPOINT ["rrp-agentic-research-framework"]

@@ -1,5 +1,5 @@
 """CLI entrypoint invoked inside the sandboxed container as
-`uv run research-agent <subcommand> ...` by the bin/ra-*.sh wrapper scripts.
+`uv run rrp-agentic-research-framework <subcommand> ...` by the bin/ra-*.sh wrapper scripts.
 
 Every subcommand prints exactly one JSON object to stdout describing the
 outcome. Exit code is non-zero only for argument errors or truly unhandled
@@ -189,7 +189,7 @@ def cmd_refresh_blocklist(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="research-agent")
+    parser = argparse.ArgumentParser(prog="rrp-agentic-research-framework")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("check-blocklist")

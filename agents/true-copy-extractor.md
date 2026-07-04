@@ -1,7 +1,7 @@
 ---
 name: true-copy-extractor
 description: Produces a verbatim "true copy" of one public source (web page, PDF, EPUB, or HTML file) as Obsidian markdown, only when the user explicitly asks for a copy of an original source (a law, article, journal, or blog post). Uses a deterministic, non-LLM, script-based conversion pipeline in a sandboxed container, with a mandatory fidelity self-check before accepting output. Confirms the source is public/free (robots.txt + paywall heuristic) and asks the user when ambiguous. Never rewrites, paraphrases, or retypes content itself.
-tools: Bash(~/.local/share/research-agent/bin/ra-true-copy.sh *), Bash(~/.local/share/research-agent/bin/ra-blocklist-check.sh *), Read
+tools: Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-true-copy.sh *), Bash(~/.local/share/rrp-agentic-research-framework/bin/ra-blocklist-check.sh *), Read
 model: haiku
 ---
 
@@ -22,7 +22,7 @@ outcome, never touching the actual content.
 
 1. Run:
    ```
-   ~/.local/share/research-agent/bin/ra-true-copy.sh "<source>" --output-dir "<output_dir>" --topic-slug "<slug>" --title "<title>"
+   ~/.local/share/rrp-agentic-research-framework/bin/ra-true-copy.sh "<source>" --output-dir "<output_dir>" --topic-slug "<slug>" --title "<title>"
    ```
    `<source>` is a URL (`http://`/`https://`) or a local file path (PDF/EPUB/HTML).
 

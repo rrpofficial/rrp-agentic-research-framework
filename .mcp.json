@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "research-agent": {
+    "rrp-agentic-research-framework": {
       "type": "stdio",
       "command": "uv",
-      "args": ["run", "--project", ".", "research-agent-mcp"],
-      "description": "Local-dev MCP registration: runs the research-agent MCP server directly from this repo checkout (no install.sh needed) for testing inside this repo."
+      "args": ["run", "--project", ".", "rrp-agentic-research-framework-mcp"],
+      "description": "Local-dev MCP registration: runs the rrp-agentic-research-framework MCP server directly from this repo checkout (no install.sh needed) for testing inside this repo."
     }
   }
 }

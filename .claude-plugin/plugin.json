@@ -1,5 +1,5 @@
 {
-  "name": "research-agent",
+  "name": "rrp-agentic-research-framework",
   "description": "Multi-agent research framework: web + offline (PDF/EPUB/Markdown/HTML) research with Obsidian-ready markdown output, a deterministic non-LLM verbatim true-copy pipeline, and a sandboxed-container safety gate against malicious/illegal sites.",
   "author": {
     "name": "Rakesh Reddy Ponnala",
@@ -7,12 +7,12 @@
   },
   "version": "0.1.0",
   "license": "MIT",
-  "homepage": "https://github.com/rrp-nexus/claude-research-agent",
+  "homepage": "https://github.com/rrp-nexus/rrp-agentic-research-framework",
   "mcpServers": {
-    "research-agent": {
+    "rrp-agentic-research-framework": {
       "type": "stdio",
       "command": "uv",
-      "args": ["run", "--project", "~/.local/share/research-agent", "research-agent-mcp"],
+      "args": ["run", "--project", "~/.local/share/rrp-agentic-research-framework", "rrp-agentic-research-framework-mcp"],
       "description": "Exposes the deterministic tool layer (blocklist check, web fetch, PDF/EPUB/HTML conversion, true-copy, corpus search) as MCP tools, usable by this plugin and by any other MCP-compatible agentic framework."
     }
   }
